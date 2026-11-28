@@ -1,0 +1,1329 @@
+​<!DOCTYPE html>
+
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>صالون المنذر | حمص - الشماس</title>
+
+<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+
+<script src="[https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)"></script>
+
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+
+<link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap)" rel="stylesheet" />
+
+<script>
+
+tailwind.config = {
+
+theme: {
+
+extend: {
+
+fontFamily: {
+
+cairo: ['Cairo', 'sans-serif'],
+
+},
+
+colors: {
+
+obsidian: '#0b0c10',
+
+charcoal: '#13151b',
+
+card: '#181b22',
+
+gold: '#d4af37',
+
+goldLight: '#f0d378',
+
+},
+
+},
+
+},
+
+};
+
+</script>
+
+<style>
+
+body {
+
+font-family: 'Cairo', sans-serif;
+
+background-color: #0b0c10;
+
+color: #f4f4f5;
+
+}
+
+.gold-gradient {
+
+background: linear-gradient(135deg, #d4af37 0%, #f0d378 50%, #b89220 100%);
+
+}
+
+.gold-text {
+
+background: linear-gradient(135deg, #f0d378 0%, #d4af37 60%, #c59b27 100%);
+
+-webkit-background-clip: text;
+
+-webkit-text-fill-color: transparent;
+
+}
+
+.star-btn {
+
+transition: transform 0.15s ease, color 0.15s ease;
+
+}
+
+.star-btn:hover {
+
+transform: scale(1.15);
+
+}
+
+@media print {
+
+body * {
+
+visibility: hidden;
+
+}
+
+#printable-qr-area, #printable-qr-area * {
+
+visibility: visible;
+
+}
+
+#printable-qr-area {
+
+position: fixed;
+
+left: 0;
+
+top: 0;
+
+width: 100%;
+
+background: #ffffff !important;
+
+color: #000000 !important;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+​<!-- شريط التنقل العلوي -->
+
+<header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+
+<div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+
+<a href="#top" class="flex items-center gap-3">
+
+<div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-extrabold text-lg shadow-lg shadow-gold/20 shrink-0">
+
+م
+
+</div>
+
+<div>
+
+<span class="block text-base sm:text-lg font-extrabold tracking-wide gold-text">صالون المنذر</span>
+
+<span class="block text-xs text-zinc-400">حمص - الشماس • 0996 231 967</span>
+
+</div>
+
+</a>
+
+​<nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+
+<a href="#rate-section" class="hover:text-gold transition">تقييم الصالون</a>
+
+<a href="#team-section" class="hover:text-gold transition">الحلاقون</a>
+
+<a href="#loyalty-preview" class="hover:text-gold transition">بطاقة الولاء</a>
+
+<a href="#contact-info" class="hover:text-gold transition">التواصل والمواعيد</a>
+
+</nav>
+
+​<div class="flex items-center gap-2">
+
+<button onclick="openQrModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/40 text-gold text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+
+<span>باركود التقييم</span>
+
+</button>
+
+<button onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl gold-gradient text-obsidian text-xs sm:text-sm font-bold hover:opacity-95 transition">
+
+الإدارة
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+​<main id="top" class="flex-1">
+
+​<!-- القسم التعريفي الرئيسي -->
+
+<section class="relative overflow-hidden border-b border-white/10 py-14 sm:py-20 px-4">
+
+<div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+<div class="lg:col-span-7 space-y-5">
+
+<div class="flex flex-wrap items-center gap-2">
+
+<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold">
+
+حمص • حي الشماس
+
+</span>
+
+<span id="open-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300">
+
+جاري التحقق من الدوام...
+
+</span>
+
+</div>
+
+​<h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+
+إتقان الحلاقة وأناقة المظهر في <span class="gold-text">صالون المنذر</span>
+
+</h1>
+
+<p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+
+نرحب بكم في صالون المنذر في الشماس بحمص. امسح الباركود داخل الصالون لتقييم تجربتك ومستوى الخدمة لدى حلاقيك المفضلين <strong class="text-white">منذر</strong> و<strong class="text-white">عبد الهادي</strong> خلال ثوانٍ.
+
+</p>
+
+<div class="flex flex-wrap items-center gap-3 pt-2">
+
+<a href="#rate-section" class="px-6 py-3 rounded-xl gold-gradient text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-gold/20 hover:opacity-95 transition">
+
+ابدأ التقييم الآن
+
+</a>
+
+<a href="[https://wa.me/963996231967](https://wa.me/963996231967)" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-sm sm:text-base transition">
+
+واتساب: 0996 231 967
+
+</a>
+
+<button onclick="openQrModal()" class="px-5 py-3 rounded-xl bg-card hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+
+عرض وطباعة الباركود
+
+</button>
+
+</div>
+
+</div>
+
+​<!-- بطاقة ملخص سريعة -->
+
+<div class="lg:col-span-5">
+
+<div class="bg-card border border-white/10 rounded-2xl p-6 space-y-5 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+
+<div>
+
+<p class="text-xs text-zinc-400">متوسط التقييم العام</p>
+
+<div class="flex items-baseline gap-2 mt-1">
+
+<span id="hero-avg-rating" class="text-3xl font-extrabold gold-text">0.0</span>
+
+<span class="text-xs text-zinc-400">من 5 نجوم (<span id="hero-total-reviews">0</span> تقييم)</span>
+
+</div>
+
+</div>
+
+<div class="px-3 py-1.5 rounded-lg bg-gold/10 border border-gold/30 text-gold text-xs font-bold">
+
+مباشر
+
+</div>
+
+</div>
+
+​<div class="space-y-3 text-sm">
+
+<div class="flex items-center justify-between py-2 px-3 rounded-xl bg-obsidian/70 border border-white/5">
+
+<span class="text-zinc-300">الحلاق: <strong class="text-white">منذر</strong></span>
+
+<span id="hero-barber-munther" class="font-bold text-gold">لا توجد تقييمات بعد</span>
+
+</div>
+
+<div class="flex items-center justify-between py-2 px-3 rounded-xl bg-obsidian/70 border border-white/5">
+
+<span class="text-zinc-300">الحلاق: <strong class="text-white">عبد الهادي</strong></span>
+
+<span id="hero-barber-abdulhadi" class="font-bold text-gold">لا توجد تقييمات بعد</span>
+
+</div>
+
+<div class="flex items-center justify-between py-2 px-3 rounded-xl bg-obsidian/70 border border-white/5">
+
+<span class="text-zinc-400">الدوام اليومي</span>
+
+<span class="text-zinc-200 font-semibold">10:00 ص – 10:00 م</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+​<!-- قسم التقييم عبر الباركود -->
+
+<section id="rate-section" class="py-14 sm:py-16 px-4 border-b border-white/10">
+
+<div class="max-w-3xl mx-auto">
+
+<div class="text-center mb-8 space-y-2">
+
+<span class="text-xs uppercase tracking-wider text-gold font-bold">نظام التقييم الفوري</span>
+
+<h2 class="text-2xl sm:text-3xl font-extrabold">قيّم الصالون والموظف</h2>
+
+<p class="text-zinc-400 text-sm sm:text-base">
+
+رأيك يساعدنا على تطوير الخدمة في صالون المنذر بحمص - الشماس
+
+</p>
+
+</div>
+
+​<form id="rating-form" class="bg-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+
+<!-- 1. تقييم الصالون -->
+
+<div>
+
+<label class="block text-sm font-bold text-zinc-200 mb-2">
+
+1. ما تقييمك للصالون بشكل عام؟ (النظافة، الأجواء، الاستقبال) <span class="text-red-400">*</span>
+
+</label>
+
+<div id="salon-stars" class="flex items-center gap-2 text-3xl" role="radiogroup" aria-label="تقييم الصالون">
+
+<button type="button" data-value="1" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="2" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="3" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="4" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="5" class="star-btn text-zinc-600">★</button>
+
+</div>
+
+<p id="salon-rating-label" class="text-xs text-zinc-400 mt-1.5">اختر عدد النجوم من 1 إلى 5</p>
+
+</div>
+
+​<!-- 2. اختيار الموظف -->
+
+<div>
+
+<label class="block text-sm font-bold text-zinc-200 mb-2">
+
+2. اختر الحلاق الذي قام بخدمتك <span class="text-red-400">*</span>
+
+</label>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+<button type="button" data-barber="منذر" class="barber-choice p-4 rounded-xl border border-white/15 bg-obsidian/70 hover:border-gold/60 text-right transition flex items-center justify-between">
+
+<div>
+
+<span class="block font-bold text-white text-base">منذر</span>
+
+<span class="block text-xs text-zinc-400">حلاق • صالون المنذر</span>
+
+</div>
+
+<span class="choice-indicator w-5 h-5 rounded-full border border-zinc-500 flex items-center justify-center text-xs"></span>
+
+</button>
+
+​<button type="button" data-barber="عبد الهادي" class="barber-choice p-4 rounded-xl border border-white/15 bg-obsidian/70 hover:border-gold/60 text-right transition flex items-center justify-between">
+
+<div>
+
+<span class="block font-bold text-white text-base">عبد الهادي</span>
+
+<span class="block text-xs text-zinc-400">حلاق • صالون المنذر</span>
+
+</div>
+
+<span class="choice-indicator w-5 h-5 rounded-full border border-zinc-500 flex items-center justify-center text-xs"></span>
+
+</button>
+
+</div>
+
+</div>
+
+​<!-- 3. تقييم الموظف -->
+
+<div>
+
+<label class="block text-sm font-bold text-zinc-200 mb-2">
+
+3. ما تقييمك لأداء الحلاق ودقته؟ <span class="text-red-400">*</span>
+
+</label>
+
+<div id="barber-stars" class="flex items-center gap-2 text-3xl" role="radiogroup" aria-label="تقييم الحلاق">
+
+<button type="button" data-value="1" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="2" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="3" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="4" class="star-btn text-zinc-600">★</button>
+
+<button type="button" data-value="5" class="star-btn text-zinc-600">★</button>
+
+</div>
+
+<p id="barber-rating-label" class="text-xs text-zinc-400 mt-1.5">اختر تقييم الحلاق من 1 إلى 5 نجوم</p>
+
+</div>
+
+​<!-- 4. اسم الزبون وملاحظاته -->
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div>
+
+<label for="customer-name" class="block text-sm font-semibold text-zinc-300 mb-1.5">الاسم (اختياري)</label>
+
+<input id="customer-name" type="text" placeholder="مثال: أبو محمد" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-gold text-sm" />
+
+</div>
+
+<div>
+
+<label for="customer-notes" class="block text-sm font-semibold text-zinc-300 mb-1.5">ملاحظات أو اقتراحات (اختياري)</label>
+
+<input id="customer-notes" type="text" placeholder="اكتب ملاحظتك هنا..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-gold text-sm" />
+
+</div>
+
+</div>
+
+​<div id="form-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm"></div>
+
+<div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-semibold">
+
+شكراً لك! تم تسجيل تقييمك بنجاح في صالون المنذر.
+
+</div>
+
+​<button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-obsidian font-extrabold text-base shadow-lg shadow-gold/20 hover:opacity-95 transition">
+
+إرسال التقييم
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+​<!-- قسم فريق العمل -->
+
+<section id="team-section" class="py-14 sm:py-16 px-4 border-b border-white/10">
+
+<div class="max-w-6xl mx-auto">
+
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+
+<div>
+
+<span class="text-xs text-gold font-bold">فريق الصالون</span>
+
+<h2 class="text-2xl sm:text-3xl font-extrabold mt-1">حلاقو صالون المنذر</h2>
+
+</div>
+
+<p class="text-xs sm:text-sm text-zinc-400">تقييمات مباشرة بناءً على آراء الزبائن</p>
+
+</div>
+
+​<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+<!-- بطاقة منذر -->
+
+<div class="bg-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-4">
+
+<div class="flex items-start justify-between gap-4">
+
+<div class="flex items-center gap-3.5">
+
+<div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 text-gold font-extrabold text-xl flex items-center justify-center">
+
+م
+
+</div>
+
+<div>
+
+<h3 class="text-lg font-extrabold text-white">منذر</h3>
+
+<p class="text-xs text-zinc-400">حلاقة وتصفيف • حمص - الشماس</p>
+
+</div>
+
+</div>
+
+<span id="card-munther-badge" class="px-3 py-1 rounded-full bg-white/5 text-xs font-bold text-gold border border-white/10">
+
+★ جديد
+
+</span>
+
+</div>
+
+<div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+
+<span id="card-munther-count">عدد التقييمات: 0</span>
+
+<button type="button" onclick="selectBarberAndScroll('منذر')" class="text-gold hover:underline font-semibold">
+
+قيّم منذر ←
+
+</button>
+
+</div>
+
+</div>
+
+​<!-- بطاقة عبد الهادي -->
+
+<div class="bg-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-4">
+
+<div class="flex items-start justify-between gap-4">
+
+<div class="flex items-center gap-3.5">
+
+<div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 text-gold font-extrabold text-xl flex items-center justify-center">
+
+ع
+
+</div>
+
+<div>
+
+<h3 class="text-lg font-extrabold text-white">عبد الهادي</h3>
+
+<p class="text-xs text-zinc-400">حلاقة وتصفيف • حمص - الشماس</p>
+
+</div>
+
+</div>
+
+<span id="card-abdulhadi-badge" class="px-3 py-1 rounded-full bg-white/5 text-xs font-bold text-gold border border-white/10">
+
+★ جديد
+
+</span>
+
+</div>
+
+<div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+
+<span id="card-abdulhadi-count">عدد التقييمات: 0</span>
+
+<button type="button" onclick="selectBarberAndScroll('عبد الهادي')" class="text-gold hover:underline font-semibold">
+
+قيّم عبد الهادي ←
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+​<!-- معاينة نظام الولاء المستقبلي (10 زيارات + 1 مجاناً) -->
+
+<section id="loyalty-preview" class="py-14 sm:py-16 px-4 border-b border-white/10">
+
+<div class="max-w-4xl mx-auto bg-card border border-gold/25 rounded-2xl p-6 sm:p-8">
+
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+
+<div>
+
+<span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold mb-2">
+
+ميزة قادمة قريباً
+
+</span>
+
+<h2 class="text-xl sm:text-2xl font-extrabold">بطاقة الولاء: 10 حلاقات والـ 11 مجانية</h2>
+
+</div>
+
+<span class="text-xs text-zinc-400 bg-obsidian px-3 py-1.5 rounded-lg border border-white/10">
+
+تأكيد برمز سري من الإدارة
+
+</span>
+
+</div>
+
+​<p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+
+في المرحلة القادمة سيتم تفعيل جدول من 10 خانات لكل زبون؛ في كل زيارة يضع صاحب الصالون الرمز الخاص ليُسجَّل "صح" في خانة، وبعد إتمام 10 زيارات تصبح الحلاقة التالية مجانية ويُصفَّر العداد تلقائياً.
+
+</p>
+
+​<div class="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>1</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>2</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>3</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>4</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>5</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>6</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>7</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>8</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-obsidian border border-white/10 flex flex-col items-center justify-center text-xs text-zinc-400">
+
+<span>9</span>
+
+<span class="text-[10px] text-zinc-600">•</span>
+
+</div>
+
+<div class="h-12 rounded-xl bg-gold/10 border border-gold/40 flex flex-col items-center justify-center text-xs text-gold font-bold">
+
+<span>10</span>
+
+<span class="text-[10px]">مجانية</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+​<!-- قسم معلومات التواصل والمواعيد -->
+
+<section id="contact-info" class="py-12 px-4">
+
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+
+<div class="bg-card border border-white/10 rounded-2xl p-5">
+
+<p class="text-xs text-gold font-bold mb-1">العنوان</p>
+
+<p class="text-base font-bold text-white">حمص - الشماس</p>
+
+<p class="text-xs text-zinc-400 mt-1">صالون المنذر للحلاقة الرجالية</p>
+
+</div>
+
+​<div class="bg-card border border-white/10 rounded-2xl p-5">
+
+<p class="text-xs text-gold font-bold mb-1">رقم الهاتف والواتساب</p>
+
+<p class="text-base font-bold text-white" dir="ltr">0996 231 967</p>
+
+<div class="flex items-center gap-3 mt-2 text-xs">
+
+<a href="tel:0996231967" class="text-gold hover:underline font-semibold">اتصال مباشر</a>
+
+<span class="text-zinc-600">•</span>
+
+<a href="[https://wa.me/963996231967](https://wa.me/963996231967)" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">مراسلة واتساب</a>
+
+</div>
+
+</div>
+
+​<div class="bg-card border border-white/10 rounded-2xl p-5">
+
+<p class="text-xs text-gold font-bold mb-1">ساعات الدوام</p>
+
+<p class="text-base font-bold text-white">يومياً: 10:00 صباحاً – 10:00 مساءً</p>
+
+<p id="footer-status-text" class="text-xs text-zinc-400 mt-1">نستقبلكم طوال أيام الأسبوع</p>
+
+</div>
+
+</div>
+
+</section>
+
+​</main>
+
+​<!-- تذييل الصفحة -->
+
+<footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-zinc-500">
+
+<p>صالون المنذر • حمص - الشماس • 0996 231 967 • يومياً 10:00 ص – 10:00 م</p>
+
+</footer>
+
+​<!-- نافذة الباركود (QR Code) -->
+
+<div id="qr-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+
+<div class="bg-card border border-white/15 rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+
+<button onclick="closeQrModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center font-bold absolute top-4 left-4">
+
+✕
+
+</button>
+
+​<div id="printable-qr-area" class="bg-white text-zinc-900 rounded-2xl p-6 text-center space-y-3">
+
+<h3 class="text-xl font-extrabold text-zinc-900">صالون المنذر</h3>
+
+<p class="text-xs text-zinc-600 font-semibold">حمص - الشماس • 0996 231 967</p>
+
+<p class="text-xs text-zinc-500">يومياً من 10:00 صباحاً إلى 10:00 مساءً</p>
+
+<p class="text-sm font-bold text-zinc-800 pt-1">امسح الباركود لتقييم الصالون والحلاق</p>
+
+<div id="qrcode-container" class="flex justify-center py-2"></div>
+
+<p id="qr-url-preview" class="text-[11px] text-zinc-500 break-all"></p>
+
+</div>
+
+​<div class="grid grid-cols-2 gap-3">
+
+<button onclick="downloadQrImage()" class="py-2.5 px-4 rounded-xl gold-gradient text-obsidian font-bold text-sm hover:opacity-95 transition">
+
+تحميل صورة QR
+
+</button>
+
+<button onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition">
+
+طباعة البطاقة
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+​<!-- نافذة لوحة تحكم الإدارة -->
+
+<div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+
+<div class="bg-card border border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 relative">
+
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+
+<div>
+
+<h3 class="text-xl font-extrabold gold-text">لوحة تحكم صالون المنذر</h3>
+
+<p class="text-xs text-zinc-400">متابعة تقييمات الصالون ومنذر وعبد الهادي</p>
+
+</div>
+
+<button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center font-bold">
+
+✕
+
+</button>
+
+</div>
+
+​<!-- شاشة الدخول بالرمز السري -->
+
+<div id="admin-login-box" class="space-y-4 py-4">
+
+<p class="text-sm text-zinc-300">أدخل رمز الإدارة للدخول (الرمز الافتراضي: <strong class="text-gold">1234</strong>):</p>
+
+<div class="flex flex-col sm:flex-row gap-3">
+
+<input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="أدخل الرمز السري" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-gold text-sm" />
+
+<button onclick="verifyAdminPin()" class="px-6 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-sm">
+
+دخول
+
+</button>
+
+</div>
+
+<p id="admin-pin-error" class="hidden text-xs text-red-400">الرمز السري غير صحيح.</p>
+
+</div>
+
+​<!-- محتوى لوحة التحكم بعد الدخول -->
+
+<div id="admin-dashboard-content" class="hidden space-y-6">
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+<div class="p-4 rounded-xl bg-obsidian border border-white/10">
+
+<span class="text-xs text-zinc-400">إجمالي التقييمات</span>
+
+<p id="admin-total-count" class="text-2xl font-extrabold text-white mt-1">0</p>
+
+</div>
+
+<div class="p-4 rounded-xl bg-obsidian border border-white/10">
+
+<span class="text-xs text-zinc-400">متوسط تقييم منذر</span>
+
+<p id="admin-munther-avg" class="text-2xl font-extrabold text-gold mt-1">—</p>
+
+</div>
+
+<div class="p-4 rounded-xl bg-obsidian border border-white/10">
+
+<span class="text-xs text-zinc-400">متوسط تقييم عبد الهادي</span>
+
+<p id="admin-abdulhadi-avg" class="text-2xl font-extrabold text-gold mt-1">—</p>
+
+</div>
+
+</div>
+
+​<!-- تغيير الرمز السري -->
+
+<div class="p-4 rounded-xl bg-obsidian/70 border border-white/10 space-y-2">
+
+<label for="new-admin-pin" class="block text-xs font-bold text-zinc-300">تغيير رمز الدخول للإدارة</label>
+
+<div class="flex gap-2">
+
+<input id="new-admin-pin" type="text" inputmode="numeric" maxlength="8" placeholder="رمز جديد (مثال: 9988)" class="flex-1 px-3 py-2 rounded-lg bg-card border border-white/15 text-white text-xs focus:outline-none focus:border-gold" />
+
+<button onclick="updateAdminPin()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-gold text-xs font-bold">
+
+حفظ الرمز
+
+</button>
+
+</div>
+
+<p id="pin-updated-msg" class="hidden text-xs text-emerald-400">تم تحديث الرمز السري بنجاح.</p>
+
+</div>
+
+​<div class="space-y-3">
+
+<div class="flex items-center justify-between">
+
+<h4 class="text-sm font-bold text-zinc-200">سجل التقييمات والملاحظات</h4>
+
+<button onclick="clearAllReviews()" class="text-xs text-red-400 hover:underline">
+
+مسح السجل المحلي
+
+</button>
+
+</div>
+
+<div id="admin-reviews-list" class="space-y-3"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+​<script>
+
+const STORAGE_KEY = 'almunther_salon_reviews_v1';
+
+const PIN_STORAGE_KEY = 'almunther_salon_admin_pin_v1';
+
+const DEFAULT_PIN = '1234';
+
+​let selectedSalonRating = 0;
+
+let selectedBarber = '';
+
+let selectedBarberRating = 0;
+
+​const ratingLabels = {
+
+1: 'سيئ جداً (1/5)',
+
+2: 'مقبول (2/5)',
+
+3: 'جيد (3/5)',
+
+4: 'جيد جداً (4/5)',
+
+5: 'ممتاز (5/5)'
+
+};
+
+​function getAdminPin() {
+
+return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+
+}
+
+​function updateAdminPin() {
+
+const input = document.getElementById('new-admin-pin');
+
+const val = input.value.trim();
+
+if (val.length < 4) {
+
+alert('يرجى إدخال رمز مكوّن من 4 أرقام على الأقل.');
+
+return;
+
+}
+
+localStorage.setItem(PIN_STORAGE_KEY, val);
+
+input.value = '';
+
+const msg = document.getElementById('pin-updated-msg');
+
+msg.classList.remove('hidden');
+
+setTimeout(() => msg.classList.add('hidden'), 3000);
+
+}
+
+​function getReviews() {
+
+try {
+
+const raw = localStorage.getItem(STORAGE_KEY);
+
+return raw ? JSON.parse(raw) : [];
+
+} catch (e) {
+
+return [];
+
+}
+
+}
+
+​function saveReviews(list) {
+
+localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+}
+
+​function updateOpenStatusBadge() {
+
+const now = new Date();
+
+const hour = now.getHours();
+
+const isOpen = hour >= 10 && hour < 22;
+
+const badge = document.getElementById('open-status-badge');
+
+const footerText = document.getElementById('footer-status-text');
+
+​if (isOpen) {
+
+badge.textContent = 'مفتوح الآن • حتى 10:00 مساءً';
+
+badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
+
+footerText.textContent = 'الصالون مفتوح حالياً لاستقبالكم في الشماس';
+
+} else {
+
+badge.textContent = 'مغلق حالياً • يفتح 10:00 صباحاً';
+
+badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 border border-amber-400/40 text-amber-300';
+
+footerText.textContent = 'نستقبلكم يومياً من الساعة 10:00 صباحاً حتى 10:00 مساءً';
+
+}
+
+}
+
+​function setupStarGroup(containerId, labelId, onSelect) {
+
+const container = document.getElementById(containerId);
+
+const label = document.getElementById(labelId);
+
+const buttons = container.querySelectorAll('.star-btn');
+
+​function paintStars(value) {
+
+buttons.forEach(btn => {
+
+const v = Number(btn.dataset.value);
+
+if (v <= value) {
+
+btn.classList.remove('text-zinc-600');
+
+btn.classList.add('text-gold');
+
+} else {
+
+btn.classList.remove('text-gold');
+
+btn.classList.add('text-zinc-600');
+
+}
+
+});
+
+}
+
+​buttons.forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+const val = Number(btn.dataset.value);
+
+onSelect(val);
+
+paintStars(val);
+
+label.textContent = ratingLabels[val] || '';
+
+});
+
+});
+
+​return {
+
+reset() {
+
+paintStars(0);
+
+label.textContent = 'اختر عدد النجوم من 1 إلى 5';
+
+}
+
+};
+
+}
+
+​const salonStarsControl = setupStarGroup('salon-stars', 'salon-rating-label', (v) => {
+
+selectedSalonRating = v;
+
+});
+
+​const barberStarsControl = setupStarGroup('barber-stars', 'barber-rating-label', (v) => {
+
+selectedBarberRating = v;
+
+});
+
+​function setSelectedBarber(name) {
+
+selectedBarber = name;
+
+document.querySelectorAll('.barber-choice').forEach(btn => {
+
+const isMatch = btn.dataset.barber === name;
+
+const indicator = btn.querySelector('.choice-indicator');
+
+if (isMatch) {
+
+btn.classList.remove('border-white/15', 'bg-obsidian/70');
+
+btn.classList.add('border-gold', 'bg-gold/10');
+
+indicator.classList.add('bg-gold', 'border-gold', 'text-obsidian');
+
+indicator.textContent = '✓';
+
+} else {
+
+btn.classList.remove('border-gold', 'bg-gold/10');
+
+btn.classList.add('border-white/15', 'bg-obsidian/70');
+
+indicator.classList.remove('bg-gold', 'border-gold', 'text-obsidian');
+
+indicator.textContent = '';
+
+}
+
+});
+
+}
+
+​document.querySelectorAll('.barber-choice').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+setSelectedBarber(btn.dataset.barber);
+
+});
+
+});
+
+​function selectBarberAndScroll(name) {
+
+setSelectedBarber(name);
+
+document.getElementById('rate-section').scrollIntoView({ behavior: 'smooth' });
+
+}
+
+​document.getElementById('rating-form').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const errorEl = document.getElementById('form-error');
+
+const successEl = document.getElementById('form-success');
+
+errorEl.classList.add('hidden');
+
+successEl.classList.add('hidden');
+
+​if (!selectedSalonRating) {
+
+errorEl.textContent = 'يرجى اختيار تقييم الصالون بالنجوم أولاً.';
+
+errorEl.classList.remove('hidden');
+
+return;
+
+}
+
+if (!selectedBarber) {
+
+errorEl.textContent = 'يرجى اختيار الحلاق (منذر أو عبد الهادي).';
+
+errorEl.classList.remove('hidden');
+
+return;
+
+}
+
+if (!selectedBarberRating) {
+
+errorEl.textContent = 'يرجى اختيار تقييم الحلاق بالنجوم.';
+
+errorEl.classList.remove('hidden');
+
+return;
+
+}
+
+​const nameInput = document.getElementById('customer-name').value.trim();
+
+const notesInput = document.getElementById('customer-notes').value.trim();
+
+​const newReview = {
+
+id: Date.now(),
+
+salonRating: selectedSalonRating,
+
+barber: selectedBarber,
+
+barberRating: selectedBarberRating,
+
+customerName: nameInput || 'زبون كريم',
+
+notes: notesInput || '',
+
+createdAt: new Date().toLocaleString('ar-SY')
+
+};
+
+​const reviews = getReviews();
+
+reviews.unshift(newReview);
+
+saveReviews(reviews);
+
+​e.target.reset();
+
+selectedSalonRating = 0;
+
+selectedBarber = '';
+
+selectedBarberRating = 0;
+
+salonStarsControl.reset();
+
+barberStarsControl.reset();
+
+document.querySelectorAll('.barber-choice').forEach(btn => {
+
+btn.classList.remove('border-gold', 'bg-gold/10');
+
+btn.classList.add('border-white/15', 'bg-obsidian/70');
+
+const ind = btn.querySelector('.choice-indicator');
+
+ind.classList.remove('bg-gold', 'border-gold', 'text-obsidian');
+
+ind.textContent = '';
+
+});
+
+​successEl.classList.remove('hidden');
+
+renderStatsAndTeam();
+
+renderAdminReviews();
+
+});
+
+​function calcAverage(list, key) {
+
+if (!list.length) return null;
+
+const sum = list.reduce((acc, item) => acc + Number(item[key] || 0), 0);
+
+return (sum / list.length).toFixed(1);
+
+}
+
+​function renderStatsAndTeam() {
+
+const reviews = getReviews();
+
+const total = reviews.length;
+
+​document.getElementById('hero-total-reviews').textContent = total;
+
+const salonAvg = calcAverage(reviews, 'salonRating');
+
+document.getElementById('hero-avg-rating').textContent = salonAvg ? salonAvg : '0.0';
+
+​const muntherList = reviews.filter(r => r.barber === 'منذر');
+
+const abdulhadiList = reviews.filter(r => r.barber === 'عبد الهادي');
+
+​const muntherAvg = calcAverage(muntherList, 'barberRa
