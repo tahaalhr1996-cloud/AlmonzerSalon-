@@ -133,6 +133,7 @@
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: var(--gold); color: #111; font-weight: 800; padding: 10px 18px;
     border-radius: 999px; z-index: 80; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    max-width: 92vw; text-align: center;
   }
   .toast.show { display: block; }
   footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.07); }
@@ -172,7 +173,7 @@
   <div class="grid-2">
     <section class="card" id="rate">
       <h2>تقييم تجربة الزبون</h2>
-      <p class="muted">رأيك يساعدنا على تطوير الخدمة يومياً في صالون المنذر.</p>
+      <p class="muted">رأيك يساعدنا على تطوير الخدمة يومياً في صالون المنذر (تقييم واحد لكل جهاز أسبوعياً).</p>
       <div class="rating-summary" id="avgRatingText">0.0 من 5 نجوم (0 تقييم)</div>
 
       <form id="reviewForm">
@@ -303,15 +304,39 @@
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKMPv6L3myi2G_LkYcHD7K2wARjRKFJ6-_oirKHD9nRWUL9JeyUS59qkzmdyBRqSUwlg/exec';
   const STORAGE_KEY = 'salon_almunther_reviews_cache_v1';
+  const DEVICE_KEY = 'salon_almunther_device_id_v1';
   let selectedRating = 5;
   let currentAdminPin = '';
   let cachedReviews = loadLocalCache();
+  const deviceId = getOrCreateDeviceId();
+
+  function getOrCreateDeviceId() {
+    const cookieMatch = document.cookie.match(/(?:^|;\s*)salon_dev=([a-zA-Z0-9_-]{8,64})/);
+    let id = '';
+    try {
+      id = localStorage.getItem(DEVICE_KEY) || '';
+    } catch {}
+    if (!id && cookieMatch) {
+      id = cookieMatch[1];
+    }
+    if (!id) {
+      const rand = (crypto && crypto.randomUUID)
+        ? crypto.randomUUID().replace(/[^a-zA-Z0-9_-]/g, '')
+        : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}_${Math.random().toString(36).slice(2, 10)}`;
+      id = `dev_${rand}`.slice(0, 48);
+    }
+    try {
+      localStorage.setItem(DEVICE_KEY, id);
+    } catch {}
+    document.cookie = `salon_dev=${id}; max-age=${365 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+    return id;
+  }
 
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2400);
+    setTimeout(() => el.classList.remove('show'), 3200);
   }
 
   function loadLocalCache() {
@@ -371,7 +396,8 @@
       barber,
       rating: selectedRating,
       comment,
-      date: new Date().toLocaleDateString('ar-SY')
+      date: new Date().toLocaleDateString('ar-SY'),
+      deviceId
     };
 
     try {
@@ -385,7 +411,7 @@
       await refreshFromCloud();
       showToast('تم إرسال تقييمك بنجاح');
     } catch (err) {
-      showToast('تعذر الاتصال بالخادم، حاول مجدداً');
+      showToast(err.message || 'تعذر الاتصال بالخادم، حاول مجدداً');
     } finally {
       submitBtn.disabled = false;
     }
