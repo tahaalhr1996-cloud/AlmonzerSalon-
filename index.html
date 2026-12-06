@@ -205,7 +205,7 @@
 
     <section class="card">
       <h2>أحدث تقييمات الزبائن</h2>
-      <p class="muted">التقييمات المرسلة تظهر هنا مباشرة على هذا الجهاز.</p>
+      <p class="muted">التقييمات المرسلة تظهر هنا مباشرة على جميع الأجهزة.</p>
       <div id="reviewsList"></div>
     </section>
   </div>
@@ -301,9 +301,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const STORAGE_KEY = 'salon_almunther_reviews_v1';
-  const ADMIN_PIN = 'szwts000';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKMPv6L3myi2G_LkYcHD7K2wARjRKFJ6-_oirKHD9nRWUL9JeyUS59qkzmdyBRqSUwlg/exec';
+  const STORAGE_KEY = 'salon_almunther_reviews_cache_v1';
   let selectedRating = 5;
+  let currentAdminPin = '';
+  let cachedReviews = loadLocalCache();
 
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -312,7 +314,7 @@
     setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  function loadReviews() {
+  function loadLocalCache() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch {
@@ -320,8 +322,30 @@
     }
   }
 
-  function saveReviews(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  function saveLocalCache(list) {
+    cachedReviews = list;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {}
+  }
+
+  async function apiGetReviews() {
+    const res = await fetch(SCRIPT_URL, { method: 'GET' });
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.reviews)) {
+      saveLocalCache(data.reviews);
+      return data.reviews;
+    }
+    return cachedReviews;
+  }
+
+  async function apiPost(bodyObj) {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(bodyObj)
+    });
+    return await res.json();
   }
 
   document.querySelectorAll('.star-btn').forEach(btn => {
@@ -333,31 +357,42 @@
     });
   });
 
-  document.getElementById('reviewForm').addEventListener('submit', e => {
+  document.getElementById('reviewForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+
     const name = document.getElementById('customerName').value.trim() || 'زبون كريم';
     const barber = document.getElementById('barberSelect').value;
     const comment = document.getElementById('commentInput').value.trim();
-
-    const reviews = loadReviews();
-    reviews.unshift({
+    const newItem = {
       id: Date.now(),
       name,
       barber,
       rating: selectedRating,
       comment,
       date: new Date().toLocaleDateString('ar-SY')
-    });
-    saveReviews(reviews);
-    document.getElementById('reviewForm').reset();
-    selectedRating = 5;
-    document.querySelectorAll('.star-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === 5));
-    renderAll();
-    showToast('تم إرسال تقييمك بنجاح');
+    };
+
+    try {
+      const result = await apiPost({ action: 'add', ...newItem });
+      if (!result.ok) throw new Error(result.error || 'فشل إرسال التقييم');
+      saveLocalCache([result.review || newItem, ...cachedReviews]);
+      document.getElementById('reviewForm').reset();
+      selectedRating = 5;
+      document.querySelectorAll('.star-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === 5));
+      renderAll();
+      await refreshFromCloud();
+      showToast('تم إرسال تقييمك بنجاح');
+    } catch (err) {
+      showToast('تعذر الاتصال بالخادم، حاول مجدداً');
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 
   function renderAll() {
-    const reviews = loadReviews();
+    const reviews = cachedReviews;
     const avgEl = document.getElementById('avgRatingText');
     const listEl = document.getElementById('reviewsList');
 
@@ -371,7 +406,7 @@
         <div class="review-item">
           <div class="review-top">
             <strong>${escapeHtml(r.name)} • <span style="color:var(--gold-light);">${escapeHtml(r.barber)}</span></strong>
-            <span class="stars-gold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+            <span class="stars-gold">${'★'.repeat(Number(r.rating) || 5)}${'☆'.repeat(5 - (Number(r.rating) || 5))}</span>
           </div>
           ${r.comment ? `<p class="muted" style="margin-top:6px;">${escapeHtml(r.comment)}</p>` : ''}
           <div class="muted" style="font-size:0.76rem; margin-top:4px;">${escapeHtml(r.date)}</div>
@@ -395,6 +430,13 @@
     }
   }
 
+  async function refreshFromCloud() {
+    try {
+      await apiGetReviews();
+      renderAll();
+    } catch {}
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -413,25 +455,37 @@
   }
 
   function openAdminModal() {
+    currentAdminPin = '';
     document.getElementById('pinInput').value = '';
     document.getElementById('adminLoginBox').style.display = 'block';
     document.getElementById('adminPanelBox').style.display = 'none';
     document.getElementById('adminModal').classList.add('open');
   }
 
-  function unlockAdmin() {
+  async function unlockAdmin() {
     const pin = document.getElementById('pinInput').value.trim();
-    if (pin !== ADMIN_PIN) {
-      showToast('رمز الإدارة غير صحيح');
+    if (!pin) {
+      showToast('أدخل رمز الإدارة');
       return;
     }
-    document.getElementById('adminLoginBox').style.display = 'none';
-    document.getElementById('adminPanelBox').style.display = 'block';
-    renderAdminPanel();
+    try {
+      const res = await apiPost({ action: 'auth', pin });
+      if (!res.ok || !res.authorized) {
+        showToast('رمز الإدارة غير صحيح');
+        return;
+      }
+      currentAdminPin = pin;
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminPanelBox').style.display = 'block';
+      await refreshFromCloud();
+      renderAdminPanel();
+    } catch {
+      showToast('تعذر التحقق من الخادم');
+    }
   }
 
   function renderAdminPanel() {
-    const reviews = loadReviews();
+    const reviews = cachedReviews;
     document.getElementById('adminStats').textContent = `إجمالي التقييمات المحفوظة: ${reviews.length}`;
     const container = document.getElementById('adminReviewsList');
     if (!reviews.length) {
@@ -441,29 +495,40 @@
     container.innerHTML = reviews.map(r => `
       <div class="review-item">
         <div class="review-top">
-          <strong>${escapeHtml(r.name)} (${escapeHtml(r.barber)}) — ${r.rating}★</strong>
-          <button class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="deleteReview(${r.id})">حذف</button>
+          <strong>${escapeHtml(r.name)} (${escapeHtml(r.barber)}) — ${Number(r.rating) || 5}★</strong>
+          <button class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="deleteReview(${Number(r.id)})">حذف</button>
         </div>
         ${r.comment ? `<p class="muted" style="margin-top:6px;">${escapeHtml(r.comment)}</p>` : ''}
       </div>
     `).join('');
   }
 
-  function deleteReview(id) {
-    const updated = loadReviews().filter(r => r.id !== id);
-    saveReviews(updated);
-    renderAll();
-    showToast('تم حذف التقييم');
+  async function deleteReview(id) {
+    try {
+      const res = await apiPost({ action: 'delete', pin: currentAdminPin, id });
+      if (!res.ok) throw new Error(res.error);
+      saveLocalCache(cachedReviews.filter(r => Number(r.id) !== Number(id)));
+      renderAll();
+      showToast('تم حذف التقييم');
+    } catch {
+      showToast('فشل حذف التقييم');
+    }
   }
 
-  function clearAllReviews() {
-    saveReviews([]);
-    renderAll();
-    showToast('تم مسح جميع التقييمات');
+  async function clearAllReviews() {
+    try {
+      const res = await apiPost({ action: 'clear', pin: currentAdminPin });
+      if (!res.ok) throw new Error(res.error);
+      saveLocalCache([]);
+      renderAll();
+      showToast('تم مسح جميع التقييمات');
+    } catch {
+      showToast('فشل مسح التقييمات');
+    }
   }
 
   function exportReviewsJson() {
-    const blob = new Blob([JSON.stringify(loadReviews(), null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(cachedReviews, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -483,6 +548,7 @@
   });
 
   renderAll();
+  refreshFromCloud();
 </script>
 </body>
 </html>
