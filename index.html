@@ -162,7 +162,7 @@
   <section class="hero">
     <div class="badge">حمص • حي الشماس • دوام يومي 10:00 ص – 10:00 م</div>
     <h1>إتقان الحلاقة وأناقة المظهر <span>في صالون المنذر</span></h1>
-    <p>نرحب بكم في صالون المنذر في الشماس بحمص. امسح الباركود داخل الصالون لتقييم تجربتك ومستوى الخدمة لدى حلاقيك المفضلين منذر وعبد الهادي خلال ثوانٍ.</p>
+    <p>نرحب بكم في صالون المنذر في الشماس بحمص. امسح الباركود داخل الصالون لتقييم تجربتك ومستوى الخدمة لدى حلاقيك المفضلين منذر وطارق وعبد الهادي خلال ثوانٍ.</p>
     <div class="hero-btns">
       <a href="#rate" class="btn btn-gold">ابدأ التقييم الآن</a>
       <a href="https://wa.me/963996231967" target="_blank" rel="noopener" class="btn btn-outline">واتساب: 0996 231 967</a>
@@ -216,8 +216,13 @@
     <div class="barbers-grid">
       <div class="barber-card">
         <div class="barber-name">منذر</div>
-        <div class="barber-role">قصات عصرية وكلاسيكية وعناية بالبشرة </div>
+        <div class="barber-role">قصات عصرية وكلاسيكية وعناية بالبشرة</div>
         <div class="muted" id="stats-منذر">التقييم: لا توجد تقييمات بعد</div>
+      </div>
+      <div class="barber-card">
+        <div class="barber-name">طارق</div>
+        <div class="barber-role">قصات عصرية وكلاسيكية وعناية بالبشرة</div>
+        <div class="muted" id="stats-طارق">التقييم: لا توجد تقييمات بعد</div>
       </div>
       <div class="barber-card">
         <div class="barber-name">عبد الهادي</div>
@@ -374,7 +379,7 @@
       `).join('');
     }
 
-    ['منذر', 'عبد الهادي'].forEach(name => {
+    ['منذر', 'طارق', 'عبد الهادي'].forEach(name => {
       const subset = reviews.filter(r => r.barber === name);
       const el = document.getElementById(`stats-${name}`);
       if (!subset.length) {
